@@ -158,6 +158,8 @@ function openNew(url, title) {
   openItem(null);
   $('fUrl').value = url;
   $('fTitle').value = title || '';
+  // URL は入っているので、すぐメモを書けるようにする
+  setTimeout(() => $('fMemo').focus(), 50);
 }
 
 function addQuick(url, title) {
