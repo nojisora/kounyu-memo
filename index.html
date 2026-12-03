@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E6E8C">
+  <title>購入依頼メモ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>購入依頼メモ</h1>
+    <button id="btnSettings" class="text" type="button">設定</button>
+  </header>
+
+  <section class="status" id="status" aria-live="polite"></section>
+
+  <section class="add">
+    <input id="urlInput" type="url" inputmode="url" placeholder="商品の URL を貼り付け" autocomplete="off">
+    <button id="btnPaste" class="tonal" type="button">貼り付け</button>
+  </section>
+  <p class="hint">Chrome で商品ページを開き「共有」→「購入依頼メモ」でも保存できます。</p>
+
+  <main id="list"></main>
+
+  <footer class="foot">
+    <button id="btnClean" class="text" type="button">PCへ送った分を片付ける</button>
+    <button id="btnMail" class="text" type="button">メールでPCへ送る（予備）</button>
+  </footer>
+
+  <!-- 保存・編集 -->
+  <dialog id="dlgItem">
+    <form method="dialog" id="formItem">
+      <h2 id="dlgItemTitle">保存</h2>
+      <p class="url" id="fUrlView"></p>
+      <label>URL<input id="fUrl" type="url" inputmode="url" required></label>
+      <label>ページのタイトル（PCで商品名に整えます）<textarea id="fTitle" rows="2"></textarea></label>
+      <div class="row">
+        <span class="lbl">個数</span>
+        <button type="button" class="step" id="qMinus">−</button>
+        <input id="fQty" type="number" min="1" max="9999" value="1" inputmode="numeric">
+        <button type="button" class="step" id="qPlus">＋</button>
+      </div>
+      <label>メモ（任意）<input id="fMemo" type="text" placeholder="例：2階ポンプ室の交換用"></label>
+      <label>案件名（任意・PCではグループになります）<input id="fProject" type="text" list="projects" placeholder="例：12/3 の購入依頼"></label>
+      <datalist id="projects"></datalist>
+      <div class="actions">
+        <button type="button" class="text danger" id="btnDelete">削除</button>
+        <span class="spacer"></span>
+        <button type="button" class="text" id="btnCancel">キャンセル</button>
+        <button type="submit" class="filled" id="btnSave">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 設定 -->
+  <dialog id="dlgSettings">
+    <form method="dialog" id="formSettings">
+      <h2>設定</h2>
+      <p class="small">PC版の「タブレット連携」に出る QR コードを読み取ると、自動で設定されます。</p>
+      <label>受け口の URL（Google Apps Script）<input id="sUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label>合言葉<input id="sToken" type="text" autocomplete="off"></label>
+      <div class="actions">
+        <button type="button" class="text" id="btnTest">接続テスト</button>
+        <span class="spacer"></span>
+        <button type="button" class="text" id="btnSettingsCancel">閉じる</button>
+        <button type="submit" class="filled">保存</button>
+      </div>
+      <p class="small" id="testResult"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
